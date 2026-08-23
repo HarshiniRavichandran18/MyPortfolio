@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshini — Personal Portfolio</title>
+    <!-- Google Fonts: Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-ivory: #FDFBF7;
+            --bg-cream: #F7F3EC;
+            --bg-champagne: #F2ECE1;
+            --text-dark: #1F1D1A;
+            --text-muted: #6B655D;
+            --gold-primary: #C5A059;
+            --gold-light: #DFCDA5;
+            --gold-dark: #9A7B38;
+            --border-gold: rgba(197, 160, 89, 0.25);
+            --border-gold-hover: rgba(197, 160, 89, 0.6);
+            --shadow-subtle: 0 10px 30px rgba(31, 29, 26, 0.03);
+            --shadow-hover: 0 20px 40px rgba(197, 160, 89, 0.08);
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-ivory);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            overflow-x: hidden;
+            background-color: var(--bg-ivory);
+            position: relative;
+        }
+
+        /* Custom Gold Text Selection */
+        ::selection {
+            background-color: var(--gold-light);
+            color: var(--text-dark);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            body {
+                cursor: default;
+            }
+            a, button, .tech-item, .project-card, .flip-card, .contact-card {
+                cursor: pointer;
+            }
+            .custom-cursor {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 20px;
+                height: 20px;
+                border: 1px solid var(--gold-primary);
+                border-radius: 50%;
+                pointer-events: none;
+                transform: translate(-50%, -50%);
+                transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+                z-index: 9999;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 0 15px rgba(197, 160, 89, 0.15);
+            }
+            .custom-cursor-dot {
+                width: 4px;
+                height: 4px;
+                background-color: var(--gold-primary);
+                border-radius: 50%;
+                transition: transform 0.2s ease;
+            }
+            body:hover .custom-cursor {
+                opacity: 1;
+            }
+        }
+
+        @media (hover: none) or (pointer: coarse) {
+            .custom-cursor {
+                display: none !important;
+            }
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-content {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--text-dark);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold-dark);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--gold-primary);
+        }
+
+        .side-nav {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            z-index: 999;
+        }
+
+        .side-nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--border-gold-hover);
+            transition: var(--transition-smooth);
+            position: relative;
+            text-decoration: none;
+        }
+
+        .side-nav-dot:hover, .side-nav-dot.active {
+            background-color: var(--gold-primary);
+            transform: scale(1.5);
+            box-shadow: 0 0 10px rgba(197, 160, 89, 0.4);
+        }
+
+        .side-nav-dot::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gold-dark);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .side-nav-dot:hover::before {
+            opacity: 1;
+            transform: translateY(-50%) translateX(-5px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .side-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-ivory);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                border-bottom: 1px solid var(--border-gold);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        section {
+            padding: 8rem 0;
+            position: relative;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        section:nth-child(even) {
+            background-color: var(--bg-cream);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--gold-dark);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .section-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 500;
+            text-align: center;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-desc {
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+            text-align: center;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 6rem;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(197, 160, 89, 0.05) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 6.5vw, 5.5rem);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 1rem 2.5rem;
+            border: 1px solid var(--gold-primary);
+            background-color: transparent;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--gold-primary);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+        }
+
+        .hero-cta:hover {
+            color: #FFFFFF;
+            border-color: var(--gold-dark);
+        }
+
+        .hero-cta:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .hero-ornament {
+            margin-top: 4rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            color: var(--gold-primary);
+            opacity: 0.6;
+        }
+
+        .hero-ornament span {
+            display: block;
+            width: 40px;
+            height: 1px;
+            background-color: var(--gold-primary);
+        }
+
+        .hero-ornament dot {
+            width: 4px;
+            height: 4px;
+            background-color: var(--gold-primary);
+            border-radius: 50%;
+        }
+      
+        .about-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--bg-ivory);
+            border: 1px solid var(--border-gold);
+            padding: 3.5rem;
+            box-shadow: var(--shadow-subtle);
+            text-align: center;
+            position: relative;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .about-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-gold);
+        }
+
+        .about-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .about-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        .about-cgpa {
+            display: inline-block;
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gold-dark);
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--border-gold);
+            background-color: var(--bg-champagne);
+            transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tech-item {
+            background-color: var(--bg-ivory);
+            border: 1px solid var(--border-gold);
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-subtle);
+            user-select: none;
+        }
+
+        .tech-item:hover, .tech-item:focus {
+            border-color: var(--gold-primary);
+            background-color: var(--bg-champagne);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            outline: none;
+        }
+
+        .tech-symbol {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--text-dark);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .tech-name {
+            position: absolute;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+            color: var(--gold-dark);
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .tech-item.revealed .tech-symbol {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+        .tech-item.revealed .tech-name {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .work-featured {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2.5rem;
+            max-width: 1100px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        @media (max-width: 768px) {
+            .work-featured {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .work-secondary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background-color: var(--bg-ivory);
+            border: 1px solid var(--border-gold);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold-primary);
+            box-shadow: var(--shadow-hover);
+            background-color: var(--bg-cream);
+        }
+
+        .project-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            color: var(--gold-dark);
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: var(--gold-dark);
+        }
+      
+        .beyond-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 450px));
+            justify-content: center;
+            gap: 2.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 320px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-style: preserve-3d;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            background-color: var(--bg-ivory);
+            border: 1px solid var(--border-gold);
+        }
+
+        .flip-card-back {
+            background-color: var(--bg-champagne);
+            transform: rotateY(180deg);
+        }
+
+        .flip-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .flip-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+      
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background-color: var(--bg-ivory);
+            border: 1px solid var(--border-gold);
+            padding: 2.5rem;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+            background-color: var(--bg-cream);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .contact-type {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--gold-dark);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .contact-value {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            word-break: break-all;
+            font-weight: 400;
+        }
+
+      
+        footer {
+            padding: 4rem 2rem;
+            text-align: center;
+            background-color: var(--bg-ivory);
+            border-top: 1px solid var(--border-gold);
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+      
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .reveal-element {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            .flip-card-inner {
+                transition: none !important;
+            }
+            .custom-cursor {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Luxury Cursor -->
+    <div class="custom-cursor" id="customCursor">
+        <div class="custom-cursor-dot"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-content">
+            <a href="#home" class="nav-brand">Harshini</a>
+            <button class="mobile-menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#work" class="nav-link">Work</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Side Navigation -->
+    <div class="side-nav">
+        <a href="#home" class="side-nav-dot active" data-tooltip="Home"></a>
+        <a href="#about" class="side-nav-dot" data-tooltip="About"></a>
+        <a href="#tech" class="side-nav-dot" data-tooltip="Tech Stack"></a>
+        <a href="#work" class="side-nav-dot" data-tooltip="Work"></a>
+        <a href="#beyond" class="side-nav-dot" data-tooltip="Beyond Code"></a>
+        <a href="#contact" class="side-nav-dot" data-tooltip="Contact"></a>
+    </div>
+
+    <!-- 01 — HOME -->
+    <section id="home">
+        <div class="hero-content reveal-element">
+            <h1 class="section-heading reveal-element">A journey of building, learning, and creating with purpose</h1>
+            <p class="hero-sub">Where curiosity becomes creation.</p>
+            <a href="#work" class="hero-cta">View My Work &rarr;</a>
+            <div class="hero-ornament">
+                <span></span>
+                <dot></dot>
+                <span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 — ABOUT -->
+    <section id="about">
+        <div class="container">
+            <div class="section-label reveal-element">About</div>
+            <h2 class="section-heading reveal-element">Turning logic into impact.</h2>
+            <div class="about-card reveal-element">
+                <p class="about-text">Passionate about creating technology that solves real-world problems through thoughtful engineering and purposeful design. With a growing foundation in backend development, artificial intelligence, and full-stack web applications, every project reflects a commitment to continuous learning, scalability, and meaningful impact.</p>
+                <div class="about-profile">
+                    <h3 class="about-name">Harshini</h3>
+                    <p class="about-meta">Computer Science and Engineering</p>
+                    <p class="about-meta">KGISL Institute of Technology</p>
+                    <div class="about-cgpa" id="cgpaBadge">CGPA 9.29</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 — TECH STACK -->
+    <section id="tech">
+        <div class="container">
+            <div class="section-label reveal-element">Tech Stack</div>
+            <h2 class="section-heading reveal-element">Tools I'm learning with</h2>
+            <div class="tech-grid reveal-element">
+                <div class="tech-item" tabindex="0" aria-label="Python">
+                    <span class="tech-symbol">Py</span>
+                    <span class="tech-name">Python</span>
+                </div>
+                <div class="tech-item" tabindex="0" aria-label="C++">
+                    <span class="tech-symbol">C++</span>
+                    <span class="tech-name">C++</span>
+                </div>
+                <div class="tech-item" tabindex="0" aria-label="C">
+                    <span class="tech-symbol">C</span>
+                    <span class="tech-name">C</span>
+                </div>
+                <div class="tech-item" tabindex="0" aria-label="HTML">
+                    <span class="tech-symbol">&lt;/&gt;</span>
+                    <span class="tech-name">HTML</span>
+                </div>
+                <div class="tech-item" tabindex="0" aria-label="CSS">
+                    <span class="tech-symbol">{ }</span>
+                    <span class="tech-name">CSS</span>
+                </div>
+                <div class="tech-item" tabindex="0" aria-label="FastAPI">
+                    <span class="tech-symbol">FA</span>
+                    <span class="tech-name">FastAPI</span>
+                </div>
+                <div class="tech-item" tabindex="0" aria-label="Git">
+                    <span class="tech-symbol">Git</span>
+                    <span class="tech-name">Git</span>
+                </div>
+                <div class="tech-item" tabindex="0" aria-label="GitHub">
+                    <span class="tech-symbol">GH</span>
+                    <span class="tech-name">GitHub</span>
+                </div>
+                <div class="tech-item" tabindex="0" aria-label="VS Code">
+                    <span class="tech-symbol">VS</span>
+                    <span class="tech-name">VS Code</span>
+                </div>
+                <div class="tech-item" tabindex="0" aria-label="SQL">
+                    <span class="tech-symbol">SQL</span>
+                    <span class="tech-name">SQL</span>
+                </div>
+                <div class="tech-item" tabindex="0" aria-label="Flask">
+                    <span class="tech-symbol">Fl</span>
+                    <span class="tech-name">Flask</span>
+                </div>
+                <div class="tech-item" tabindex="0" aria-label="AutoCAD">
+                    <span class="tech-symbol">CAD</span>
+                    <span class="tech-name">AutoCAD</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 — WORK -->
+    <section id="work">
+        <div class="container">
+            <div class="section-label reveal-element">Selected Work</div>
+            <h2 class="section-heading reveal-element">Ideas deserve more than imagination.<br>They deserve execution.</h2>
+            
+            <!-- Featured Projects -->
+            <div class="work-featured">
+                <div class="project-card reveal-element">
+                    <div>
+                        <div class="project-num">01</div>
+                        <h3 class="project-title">Smart Farmer</h3>
+                        <p class="project-desc">A farmer-to-customer platform that connects farmers directly with customers, simplifying fresh produce sales through a digital marketplace.</p>
+                    </div>
+                    <a href="https://github.com/HarshiniRavichandran18/Smart_Farmer" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
+                </div>
+
+                <div class="project-card reveal-element">
+                    <div>
+                        <div class="project-num">02</div>
+                        <h3 class="project-title">CHIT Project</h3>
+                        <p class="project-desc">A digital chit management application designed to simplify member management, payment tracking, and chit-related operations.</p>
+                    </div>
+                    <a href="https://github.com/HarshiniRavichandran18/Chit_app" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Secondary Projects -->
+            <div class="work-secondary">
+                <div class="project-card reveal-element">
+                    <div>
+                        <div class="project-num">03</div>
+                        <h3 class="project-title">Thirukkural API</h3>
+                        <p class="project-desc">A web application that integrates the Thirukkural API to dynamically fetch and display Thirukkural verses with a simple, user-friendly interface.</p>
+                    </div>
+                    <a href="https://github.com/HarshiniRavichandran18/Thirukkural-App" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
+                </div>
+
+                <div class="project-card reveal-element">
+                    <div>
+                        <div class="project-num">04</div>
+                        <h3 class="project-title">Stone Paper Scissors</h3>
+                        <p class="project-desc">An AI-powered web application that uses a trained machine learning model and computer vision to recognize Rock, Paper, and Scissors hand gestures.</p>
+                    </div>
+                    <a href="https://github.com/HarshiniRavichandran18/RockPaperScissors-Model" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
+                </div>
+
+                <div class="project-card reveal-element">
+                    <div>
+                        <div class="project-num">05</div>
+                        <h3 class="project-title">Mark Predictor</h3>
+                        <p class="project-desc">A machine learning-based application that predicts students’ academic performance based on relevant input factors, providing quick and data-driven predictions.</p>
+                    </div>
+                    <a href="https://github.com/HarshiniRavichandran18/Mark-Perdict" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 — BEYOND CODE -->
+    <section id="beyond">
+        <div class="container">
+            <div class="section-label reveal-element">Beyond Code</div>
+            <h2 class="section-heading reveal-element">DESIGNING. DEVELOPING. EVOLVING.</h2>
+            <p class="section-desc reveal-element">Creating beyond code — shaping ideas through design, words, visuals, and thoughtful storytelling.</p>
+            
+            <div class="beyond-grid reveal-element">
+                <!-- AutoCAD Flip Card -->
+                <div class="flip-card" tabindex="0" aria-label="AutoCAD Designer Flip Card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="flip-title">AutoCAD Designer</h3>
+                            <p class="flip-subtitle">Precision drafting & spatial design</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="flip-title">AutoCAD Work</h3>
+                            <a href="https://lnkd.in/p/gyWenxvm" target="_blank" rel="noopener noreferrer" class="project-link">View AutoCAD Work &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Creation Flip Card -->
+                <div class="flip-card" tabindex="0" aria-label="Content Creation Flip Card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="flip-title">Content Creation</h3>
+                            <p class="flip-subtitle">Editing · Writing · Storytelling</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="flip-title">Recognition</h3>
+                            <p class="flip-subtitle" style="margin-bottom: 0.5rem;">District-Level 1st — Writing Competition, 2024</p>
+                            <p class="flip-subtitle">Karate & Taekwondo — Certified & Graded</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06 — GET IN TOUCH -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-label reveal-element">Get In Touch</div>
+            <h2 class="section-heading reveal-element">Let's connect and grow together.</h2>
+            <p class="section-desc reveal-element">Open to collaborations, new ideas, and meaningful projects. Let’s build something valuable together.</p>
+            
+            <div class="contact-grid reveal-element">
+                <a href="mailto:harshini4069@gmail.com" class="contact-card">
+                    <span class="contact-type">Email</span>
+                    <span class="contact-value">harshini4069@gmail.com</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/harshinikr18" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <span class="contact-type">LinkedIn</span>
+                    <span class="contact-value">www.linkedin.com/in/harshinikr18</span>
+                </a>
+
+                <a href="https://github.com/HarshiniRavichandran18" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <span class="contact-type">GitHub</span>
+                    <span class="contact-value">https://github.com/HarshiniRavichandran18</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">&copy; 2026 Harshini</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Custom Luxury Cursor Follower
+        const cursor = document.getElementById('customCursor');
+        if (cursor && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+            document.addEventListener('mousedown', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(0.85)';
+            });
+            document.addEventListener('mouseup', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+        }
+
+      
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+      
+        const revealElements = document.querySelectorAll('.reveal-element');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Active Navigation Tracking (Top & Side Nav)
+        const sections = document.querySelectorAll('section');
+        const topNavItems = document.querySelectorAll('.nav-link');
+        const sideNavItems = document.querySelectorAll('.side-nav-dot');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 250)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            topNavItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+
+            sideNavItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        const techItems = document.querySelectorAll('.tech-item');
+        techItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.classList.add('revealed');
+            });
+            item.addEventListener('mouseleave', () => {
+                item.classList.remove('revealed');
+            });
+            item.addEventListener('click', () => {
+                item.classList.toggle('revealed');
+            });
+            item.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    item.classList.toggle('revealed');
+                }
+            });
+        });
+      
+        const flipCards = document.querySelectorAll('.flip-card');
+        flipCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    card.classList.add('flipped');
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    card.classList.remove('flipped');
+                }
+            });
+
+            card.addEventListener('click', (e) => {
+                if (window.matchMedia('(hover: none) or (pointer: coarse)').matches) {
+                    if (e.target.tagName === 'A') return;
+                    card.classList.toggle('flipped');
+                }
+            });
+
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    card.classList.toggle('flipped');
+                }
+            });
+        });
+
+        const cgpaBadge = document.getElementById('cgpaBadge');
+        const aboutCard = document.querySelector('.about-card');
+
+        if (cgpaBadge && aboutCard && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            aboutCard.addEventListener('mousemove', (e) => {
+                const rect = cgpaBadge.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                const distance = Math.sqrt(x * x + y * y);
+
+                if (distance < 130) {
+                    const tiltX = (y / (rect.height / 2)) * -12;
+                    const tiltY = (x / (rect.width / 2)) * 12;
+
+                    cgpaBadge.style.transform = `perspective(600px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.08)`;
+                    cgpaBadge.style.boxShadow = `0 12px 30px rgba(197, 160, 89, 0.35), 0 0 20px rgba(197, 160, 89, 0.25)`;
+                    cgpaBadge.style.borderColor = 'var(--gold-primary)';
+                    cgpaBadge.style.backgroundColor = 'var(--bg-ivory)';
+                } else {
+                    cgpaBadge.style.transform = 'perspective(600px) rotateX(0deg) rotateY(0deg) scale(1)';
+                    cgpaBadge.style.boxShadow = 'none';
+                    cgpaBadge.style.borderColor = 'var(--border-gold)';
+                    cgpaBadge.style.backgroundColor = 'var(--bg-champagne)';
+                }
+            });
+
+            aboutCard.addEventListener('mouseleave', () => {
+                cgpaBadge.style.transform = 'perspective(600px) rotateX(0deg) rotateY(0deg) scale(1)';
+                cgpaBadge.style.boxShadow = 'none';
+                cgpaBadge.style.borderColor = 'var(--border-gold)';
+                cgpaBadge.style.backgroundColor = 'var(--bg-champagne)';
+            });
+        }
+    </script>
+</body>
+</html>
